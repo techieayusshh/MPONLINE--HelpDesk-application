@@ -1,0 +1,6 @@
+@model HelpDesk.Mvc.Models.DashboardViewModel
+@{ ViewData["Title"] = "Help Desk Dashboard"; }
+<h1>Help Desk Dashboard</h1>
+<div class="row mb-4"><div class="col"><div class="card card-body"><strong>Total Tickets</strong><h2>@Model.TotalTickets</h2></div></div><div class="col"><div class="card card-body"><strong>Open Tickets</strong><h2>@Model.OpenTickets</h2></div></div><div class="col"><div class="card card-body"><strong>Closed Tickets</strong><h2>@Model.ClosedTickets</h2></div></div></div>
+<p><a asp-controller="Tickets" asp-action="Index" class="btn btn-outline-primary">View All Tickets</a> <a asp-controller="Tickets" asp-action="Create" class="btn btn-primary">Raise New Ticket</a></p>
+<table class="table"><thead><tr><th>Title</th><th>Priority</th><th>Status</th></tr></thead><tbody>@foreach (var ticket in Model.RecentTickets) { <tr><td>@ticket.Title</td><td>@ticket.Priority</td><td>@ticket.Status</td></tr> }</tbody></table>

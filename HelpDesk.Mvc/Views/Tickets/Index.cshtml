@@ -1,0 +1,6 @@
+@model IReadOnlyList<HelpDesk.Mvc.Models.TicketViewModel>
+@{ ViewData["Title"] = "Tickets"; }
+<h1>All Tickets</h1>
+<p><a asp-action="Create" class="btn btn-primary">Raise New Ticket</a></p>
+<form method="get" class="mb-3"><select name="status" class="form-select" onchange="this.form.submit()"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Closed</option></select></form>
+<table class="table"><thead><tr><th>Title</th><th>Priority</th><th>Status</th><th>Raised By</th><th></th></tr></thead><tbody>@foreach (var ticket in Model) { <tr><td>@ticket.Title</td><td>@ticket.Priority</td><td>@ticket.Status</td><td>@ticket.RaisedBy</td><td><a asp-action="Details" asp-route-id="@ticket.Id">Details</a> | <a asp-action="Edit" asp-route-id="@ticket.Id">Edit</a> | <a asp-action="Delete" asp-route-id="@ticket.Id">Delete</a></td></tr> }</tbody></table>

@@ -1,0 +1,3 @@
+@model HelpDesk.Mvc.Models.TicketViewModel
+@{ ViewData["Title"] = "Edit Ticket"; }
+<h1>Edit Ticket</h1><form asp-action="Edit"><input asp-for="Id" type="hidden" /><partial name="_TicketForm" model="Model" /><div class="mb-3"><label asp-for="Status"></label><select asp-for="Status" class="form-select"><option>Open</option><option>In Progress</option><option>Closed</option></select></div><button class="btn btn-primary">Save</button></form>
